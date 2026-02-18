@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
-import { userFormFields } from "../config/formConfig";
+import { userFormFields } from "../config/formConfig.js";
 
 const UserForm = ({ onSubmit, defaultValues, onCancel }) => {
   const {
@@ -10,17 +10,15 @@ const UserForm = ({ onSubmit, defaultValues, onCancel }) => {
     formState: { errors },
   } = useForm();
 
-  // ✅ IMPORTANT FIX
   useEffect(() => {
     if (defaultValues) {
       reset(defaultValues);
     } else {
-      reset({
-        firstName: "",
-        lastName: "",
-        phone: "",
-        email: "",
-      });
+      const emptyValues = userFormFields.reduce((acc, field) => {
+        acc[field.name] = "";
+        return acc;
+      }, {});
+      reset(emptyValues);
     }
   }, [defaultValues, reset]);
 
@@ -41,7 +39,15 @@ const UserForm = ({ onSubmit, defaultValues, onCancel }) => {
           <input
             type={field.type}
             {...register(field.name, {
-              required: `${field.label} is required`,
+              required: field.required
+                ? `${field.label} is required`
+                : false,
+              ...(field.type === "email" && {
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Invalid email format",
+                },
+              }),
             })}
           />
 

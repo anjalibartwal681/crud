@@ -23,4 +23,10 @@ export const userFormFields = [
     type: "email",
     required: true,
   },
+  {
+    name: "dob",
+    label: "Date of Birth",
+    type: "date",
+    required: false,
+  },
 ];

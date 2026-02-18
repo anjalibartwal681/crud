@@ -1,4 +1,4 @@
-import UserList from "./components/userList";
+import UserList from "./components/userList.jsx";
 
 function App() {
   return (
